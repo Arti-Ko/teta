@@ -37,9 +37,9 @@ export default function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <div className="cf-success">
+      <div className="cf-success" role="status">
         <div className="cf-success-icon">✓</div>
-        <p className="cf-success-text">Сообщение отправлено. Отвечу в течение 24 часов.</p>
+        <p className="cf-success-text">Сообщение отправлено.</p>
       </div>
     );
   }
@@ -50,6 +50,7 @@ export default function ContactForm() {
         <input
           name="name"
           type="text"
+          aria-label="Ваше имя"
           placeholder="Ваше имя"
           required
           className="cf-input"
@@ -59,6 +60,7 @@ export default function ContactForm() {
         <input
           name="contact"
           type="text"
+          aria-label="Email или @telegram"
           placeholder="Email или @telegram"
           required
           className="cf-input"
@@ -68,6 +70,7 @@ export default function ContactForm() {
       </div>
       <textarea
         name="message"
+        aria-label="Сообщение"
         placeholder="Расскажите о проекте или запросе..."
         required
         rows={4}
@@ -75,7 +78,7 @@ export default function ContactForm() {
         disabled={state.status === "pending"}
       />
       {state.status === "error" && state.error && (
-        <p className="cf-error">{state.error}</p>
+        <p className="cf-error" role="alert">{state.error}</p>
       )}
       <button
         type="submit"

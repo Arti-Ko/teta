@@ -18,6 +18,7 @@ export default function PortfolioScripts() {
         const isOpen = mobileMenu.classList.toggle("open");
         burger.classList.toggle("open", isOpen);
         burger.setAttribute("aria-expanded", String(isOpen));
+        mobileMenu.inert = !isOpen;
       };
       burger.addEventListener("click", toggle);
       mobileMenu.querySelectorAll(".mobile-link").forEach((link) => {
@@ -25,26 +26,21 @@ export default function PortfolioScripts() {
           mobileMenu.classList.remove("open");
           burger.classList.remove("open");
           burger.setAttribute("aria-expanded", "false");
+          mobileMenu.inert = true;
         });
       });
     }
 
-    // ── Copy email ───────────────────────────────────────────────────
-    const btn = document.getElementById("copyEmail");
-    if (btn) {
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        const email = (document.getElementById("emailText") as HTMLElement)?.innerText;
-        if (!email) return;
-        navigator.clipboard.writeText(email).then(() => {
-          const arrow = btn.querySelector(".cc-arrow") as HTMLElement;
-          if (!arrow) return;
-          const orig = arrow.innerText;
-          arrow.innerText = "СКОПИРОВАНО";
-          setTimeout(() => { arrow.innerText = orig; }, 2000);
-        });
-      });
-    }
+    const closeMenuOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && burger && mobileMenu?.classList.contains("open")) {
+        mobileMenu.classList.remove("open");
+        mobileMenu.inert = true;
+        burger.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+        burger.focus();
+      }
+    };
+    document.addEventListener("keydown", closeMenuOnEscape);
 
     // ── Scroll progress bar ──────────────────────────────────────────
     const bar = document.getElementById("scrollBar");
@@ -83,11 +79,12 @@ export default function PortfolioScripts() {
     };
     window.addEventListener("scroll", updateToTop, { passive: true });
     if (toTop) {
-      toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }));
     }
 
     return () => {
       obs.disconnect();
+      document.removeEventListener("keydown", closeMenuOnEscape);
       window.removeEventListener("scroll", updateBar);
       window.removeEventListener("scroll", activateNav);
       window.removeEventListener("scroll", updateToTop);

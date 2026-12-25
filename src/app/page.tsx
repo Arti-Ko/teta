@@ -7,10 +7,11 @@ import CanvasAnimation from "./_components/CanvasAnimation";
 import HeroChart from "./_components/HeroChart";
 import ThemeToggle from "./_components/ThemeToggle";
 import ContactForm from "./_components/ContactForm";
+import { career, profile, projects, portfolioUrl, projectUrl } from "./portfolio-data";
 
 export const metadata: Metadata = {
   description:
-    "Business Analyst с инженерным бэкграундом. Финтех (Т-Банк, Purrweb), AI/ML, SaaS. Открыт к предложениям.",
+    "Senior системный аналитик. AI/LLM, AI-агенты, системные интеграции и проектирование требований. Портфолио с BPMN, C4, Use Cases.",
 };
 
 export default function Home() {
@@ -42,11 +43,11 @@ export default function Home() {
           <li><a href="#contact" className="nav-cta">Написать</a></li>
         </ul>
         <ThemeToggle />
-        <button className="nav-burger" id="navBurger" aria-label="Открыть меню" aria-expanded="false">
+        <button className="nav-burger" id="navBurger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
           <span /><span /><span />
         </button>
       </nav>
-      <div className="mobile-menu" id="mobileMenu">
+      <div className="mobile-menu" id="mobileMenu" inert>
         <a href="#about" className="mobile-link">О себе</a>
         <a href="#skills" className="mobile-link">Навыки</a>
         <a href="#projects" className="mobile-link">Проекты</a>
@@ -61,31 +62,30 @@ export default function Home() {
         <div className="hero-content">
         <div className="hero-chip">
           <div className="os-indicator-green" />
-          Открыт к новым проектам
+          Системный анализ · AI / LLM
         </div>
         <h1 className="hero-name reveal visible">
           Артем<br />
           <span className="dim">Козыренко</span>
         </h1>
         <div className="hero-path reveal d1 visible">
-          <span className="hp-item">Frontend Dev</span>
-          <span className="hp-sep">→</span>
           <span className="hp-item">BA / SA</span>
           <span className="hp-sep">→</span>
-          <span className="hp-item active">Fullstack Analyst</span>
+          <span className="hp-item">Fullstack Analyst</span>
+          <span className="hp-sep">→</span>
+          <span className="hp-item active">Senior SA</span>
         </div>
         <p className="hero-sub reveal d2 visible">
-          <strong>Business Analyst с инженерным бэкграундом.</strong> Проектирую AI-продукты,
-          финтех-системы и высоконагруженные платформы на стыке бизнеса и архитектуры.
+          <strong>{profile.role}.</strong> {profile.headline}
         </p>
         <div className="hero-actions reveal d2 visible">
-          <a href="#projects" className="btn btn-primary">Смотреть проекты ↓</a>
-          <a href="#contact" className="btn btn-ghost">Написать мне</a>
+          <a href="#projects" className="btn btn-primary">Смотреть кейсы ↓</a>
+          <a href="#contact" className="btn btn-ghost">Связаться со мной</a>
         </div>
         <div className="hero-stats reveal d3 visible">
-          <div className="hstat"><span className="hstat-num">+24%</span><span className="hstat-label">Точность ML-скоринга</span></div>
-          <div className="hstat"><span className="hstat-num">↑8×</span><span className="hstat-label">Скорость поиска LLM/RAG</span></div>
-          <div className="hstat"><span className="hstat-num">−40%</span><span className="hstat-label">Штрафные риски</span></div>
+          <div className="hstat"><span className="hstat-num">{profile.experience}</span><span className="hstat-label">В аналитике</span></div>
+          <div className="hstat"><span className="hstat-num">LLM</span><span className="hstat-label">AI-агенты и RAG</span></div>
+          <div className="hstat"><span className="hstat-num">API</span><span className="hstat-label">Интеграции и требования</span></div>
         </div>
         <p className="hero-os-hint reveal d3 visible">
           Также есть <Link href="/os" className="hero-os-link">интерактивное резюме в формате ОС →</Link>
@@ -98,7 +98,7 @@ export default function Home() {
         <div className="section-wrap">
           <div className="reveal">
             <div className="section-label">О себе</div>
-            <h2 className="section-title">От кода —<br />к системному анализу</h2>
+            <h2 className="section-title">От требований<br />к AI-решениям</h2>
           </div>
           <div className="about-grid">
             <div className="about-body reveal d1">
@@ -113,59 +113,37 @@ export default function Home() {
                 />
                 <div className="about-avatar-meta">
                   <div className="about-avatar-name">Артем Козыренко</div>
-                  <div className="about-avatar-role">Business Analyst · Омск</div>
+                  <div className="about-avatar-role">{profile.role}</div>
                 </div>
               </div>
-              <p>
-                <strong>Начинал как Frontend-разработчик</strong> — это даёт редкое преимущество:
-                понимаю, как работает система изнутри, и не теряюсь там, где обычному BA нужен
-                разработчик рядом.
-              </p>
-              <p>
-                За 4 года вырос до Fullstack-аналитика (BA/SA): проектирую требования, архитектуру
-                интеграций и бизнес-процессы в единой связке. Специализация — AI-продукты,
-                финтех и высоконагруженные SaaS-платформы.
-              </p>
+              <p><strong>{profile.tagline}</strong> {profile.headline}</p>
+              <p>{profile.bio}</p>
               <p className="about-personal">
                 Вне работы — Mazda, Nissan, японские классики и хороший кофе.
               </p>
             </div>
             <div className="timeline-v2 reveal d2">
-              <div className="tv-item">
-                <div className="tv-dot-col"><div className="os-indicator" /><div className="tv-line" /></div>
-                <div><div className="tv-year">2025 — н.в.</div><div className="tv-role">Business Analyst</div><div className="tv-co">Purrweb · Outsourcing & Ventures</div></div>
-              </div>
-              <div className="tv-item">
-                <div className="tv-dot-col"><div className="tv-dot" /><div className="tv-line" /></div>
-                <div><div className="tv-year">2025 · контракт</div><div className="tv-role">Business Analyst</div><div className="tv-co">Т-Банк · Fintech Ecosystem</div></div>
-              </div>
-              <div className="tv-item">
-                <div className="tv-dot-col"><div className="tv-dot" /><div className="tv-line" /></div>
-                <div><div className="tv-year">2024 — 2025</div><div className="tv-role">Fullstack Analyst (BA/SA)</div><div className="tv-co">Light4U · Automation & SaaS</div></div>
-              </div>
-              <div className="tv-item">
-                <div className="tv-dot-col"><div className="tv-dot" /><div className="tv-line" /></div>
-                <div><div className="tv-year">2023 — 2024</div><div className="tv-role">Business Analyst</div><div className="tv-co">Light4U · Digital Solutions</div></div>
-              </div>
-              <div className="tv-item">
-                <div className="tv-dot-col"><div className="tv-dot" /></div>
-                <div><div className="tv-year">2021 — 2025</div><div className="tv-role">Информационные системы и программирование</div><div className="tv-co">ОмГУ им. Достоевского</div></div>
-              </div>
+              {career.map(({ period, role, company, focus }, i) => (
+                <div className="tv-item" key={company}>
+                  <div className="tv-dot-col"><div className={i === 0 ? "os-indicator" : "tv-dot"} />{i < career.length - 1 && <div className="tv-line" />}</div>
+                  <div><div className="tv-year">{period}</div><div className="tv-role">{role}</div><div className="tv-co">{company} · {focus}</div></div>
+                </div>
+              ))}
             </div>
           </div>
           <div className="about-info-row reveal d3">
             <div className="ai-card">
               <div className="aic-label">Образование</div>
-              <div className="aic-title">ОмГУ им. Достоевского</div>
-              <div className="aic-sub">Информационные системы и программирование</div>
-              <div className="aic-year">2021 — 2025 · Омск</div>
+              <div className="aic-title">{profile.education}</div>
+              <div className="aic-sub">{profile.degree}</div>
+              <div className="aic-year">{profile.educationYear}</div>
             </div>
             <div className="ai-card">
               <div className="aic-label">Формат работы</div>
               <div className="aic-tags">
-                <span className="aic-tag">Remote / офис</span>
+                <span className="aic-tag">Удалённая работа</span>
                 <span className="aic-tag">Штат / контракт</span>
-                <span className="aic-tag">MSK ±2ч</span>
+                <span className="aic-tag">Международные проекты</span>
               </div>
             </div>
           </div>
@@ -178,38 +156,38 @@ export default function Home() {
           <div className="reveal">
             <div className="section-label">Компетенции</div>
             <h2 className="section-title">Что я умею</h2>
-            <p className="section-desc">Широкий стек от сбора требований до проектирования интеграций и аналитики данных.</p>
+            <p className="section-desc">Фокус на AI/LLM, системной аналитике, требованиях и интеграциях.</p>
           </div>
           <div className="skills-grid">
             <div className="skill-card reveal d1">
-              <div className="sc-icon">📋</div>
-              <div className="sc-title">Требования</div>
-              <div className="sc-desc">Сбор, анализ и документирование бизнес и системных требований.</div>
-              <div className="sc-tags"><span className="sc-tag hot">BABOK</span><span className="sc-tag">User Story</span><span className="sc-tag">Use Case</span><span className="sc-tag">BDD</span><span className="sc-tag">Stakeholder Mgmt</span><span className="sc-tag">Requirements Eng.</span></div>
+              <div className="sc-icon" aria-hidden="true">AI</div>
+              <div className="sc-title">AI / LLM</div>
+              <div className="sc-desc">Проектирование логики агентов, настройка на прикладных кейсах, критерии качества и обработка исключений.</div>
+              <div className="sc-tags"><span className="sc-tag hot">LLM</span><span className="sc-tag">AI Agents</span><span className="sc-tag">RAG</span><span className="sc-tag">Evaluation</span></div>
             </div>
             <div className="skill-card reveal d2">
               <div className="sc-icon">🔀</div>
               <div className="sc-title">Моделирование</div>
               <div className="sc-desc">Проектирование бизнес-процессов и архитектурных решений.</div>
-              <div className="sc-tags"><span className="sc-tag hot">BPMN 2.0</span><span className="sc-tag">UML</span><span className="sc-tag">ArchiMate</span><span className="sc-tag">TOGAF</span></div>
+              <div className="sc-tags"><span className="sc-tag hot">BPMN 2.0</span><span className="sc-tag">UML</span><span className="sc-tag">C4</span><span className="sc-tag">ERD</span></div>
             </div>
             <div className="skill-card reveal d3">
               <div className="sc-icon">📊</div>
               <div className="sc-title">Данные</div>
-              <div className="sc-desc">Работа с данными: аналитика, визуализация, управление качеством.</div>
-              <div className="sc-tags"><span className="sc-tag hot">SQL</span><span className="sc-tag">Python</span><span className="sc-tag">Power BI</span><span className="sc-tag">dbt</span></div>
+              <div className="sc-desc">Проработка структур данных и автоматизация операций.</div>
+              <div className="sc-tags"><span className="sc-tag hot">SQL</span><span className="sc-tag">JavaScript</span><span className="sc-tag">Python (базово)</span></div>
             </div>
             <div className="skill-card reveal d1">
               <div className="sc-icon">🔌</div>
               <div className="sc-title">Интеграции</div>
               <div className="sc-desc">Проектирование межсистемного взаимодействия и API.</div>
-              <div className="sc-tags"><span className="sc-tag hot">REST / OpenAPI</span><span className="sc-tag">Kafka</span><span className="sc-tag">gRPC</span></div>
+              <div className="sc-tags"><span className="sc-tag hot">REST API</span><span className="sc-tag">Контракты</span><span className="sc-tag">Обработка ошибок</span></div>
             </div>
             <div className="skill-card reveal d2">
               <div className="sc-icon">🚀</div>
-              <div className="sc-title">Методологии</div>
-              <div className="sc-desc">Управление проектами и процессами разработки продуктов.</div>
-              <div className="sc-tags"><span className="sc-tag hot">Agile / SAFe</span><span className="sc-tag">Scrum</span><span className="sc-tag">Design Sprint</span><span className="sc-tag">DDD</span><span className="sc-tag">Digital Transformation</span></div>
+              <div className="sc-title">Требования</div>
+              <div className="sc-desc">Discovery, бизнес- и системные требования, НФТ и критерии приёмки.</div>
+              <div className="sc-tags"><span className="sc-tag hot">User Story</span><span className="sc-tag">Use Case</span><span className="sc-tag">AS-IS / TO-BE</span><span className="sc-tag">НФТ</span></div>
             </div>
             <div className="skill-card reveal d3">
               <div className="sc-icon">🛠</div>
@@ -227,46 +205,22 @@ export default function Home() {
           <div className="reveal">
             <div className="section-label">Кейсы</div>
             <h2 className="section-title">Избранные проекты</h2>
-            <p className="section-desc">Избранные кейсы с методологией и измеримыми результатами. Полное портфолио и артефакты — по запросу.</p>
+            <p className="section-desc">Публичная проектная документация: контекст, цели, ограничения, модели и сценарии. Рабочие материалы под NDA здесь не публикуются.</p>
           </div>
           <div className="projects-list">
-            <div className="proj-row reveal d1">
-              <div className="pr-left">
-                <div className="pr-domain">Fintech · Tier-1 Enterprise</div>
-                <div className="pr-title">AI-инфраструктура кредитного скоринга</div>
-                <div className="pr-desc">Точность скоринга выросла с 71% до 95% — экспертный подход заменён ML-моделью. Провёл анализ feature importance, формализовал целевые переменные и SLA. Спроектировал BPMN-процесс от заявки до автовыдачи без операциониста: интеграция с БКИ, Kafka-шина. A/B-тест vs. экспертного скоринга — принят в продакшн за 3 месяца пилота.</div>
-                <div className="pr-chips"><span className="pr-chip">MLOps</span><span className="pr-chip">System Design</span><span className="pr-chip">BPMN</span><span className="pr-chip">Kafka</span></div>
-              </div>
-              <div className="pr-right"><div className="pr-metric-big">+24%</div><div className="pr-metric-label">Точность прогнозов</div><div className="pr-arrow">↗</div></div>
-            </div>
-            <div className="proj-row reveal d2">
-              <div className="pr-left">
-                <div className="pr-domain">AI & Security</div>
-                <div className="pr-title">Private LLM сервис с RAG-архитектурой</div>
-                <div className="pr-desc">Поиск по базе в 100K+ документов ускорился в 8 раз после замены полнотекстового поиска на векторный RAG. Инфраструктура изолирована: zero-trust периметр, данные не покидают корпоративный контур.</div>
-                <div className="pr-chips"><span className="pr-chip">LLM</span><span className="pr-chip">RAG</span><span className="pr-chip">REST API</span><span className="pr-chip">OpenAPI</span></div>
-              </div>
-              <div className="pr-right"><div className="pr-metric-big">↑8×</div><div className="pr-metric-label">Скорость поиска</div><div className="pr-arrow">↗</div></div>
-            </div>
-            <div className="proj-row reveal d3">
-              <div className="pr-left">
-                <div className="pr-domain">HealthCare · SaaS</div>
-                <div className="pr-title">CRM/ERP для сети стоматологий</div>
-                <div className="pr-desc">SaaS-платформа запущена на 350+ клиниках одновременно — полный цикл от Discovery до продакшена. Электронные карты пациентов, складской учёт, зарплатный расчёт, интеграция с ЕГИСЗ.</div>
-                <div className="pr-chips"><span className="pr-chip">ERP</span><span className="pr-chip">CRM</span><span className="pr-chip">SQL</span><span className="pr-chip">Confluence</span></div>
-              </div>
-              <div className="pr-right"><div className="pr-metric-big">350+</div><div className="pr-metric-label">Клиник на платформе</div><div className="pr-arrow">↗</div></div>
-            </div>
-            <div className="proj-row reveal d1">
-              <div className="pr-left">
-                <div className="pr-domain">LegalTech · Hybrid</div>
-                <div className="pr-title">Hybrid Compliance System</div>
-                <div className="pr-desc">Штрафные риски снижены на 40% по 50+ объектам — за счёт автоматизации комплаенс-мониторинга. IoT-датчики, автоматическая отчётность и BPMN-процессы заменили ручные проверки.</div>
-                <div className="pr-chips"><span className="pr-chip">IoT</span><span className="pr-chip">Kafka</span><span className="pr-chip">BPMN</span><span className="pr-chip">Python</span></div>
-              </div>
-              <div className="pr-right"><div className="pr-metric-big">−40%</div><div className="pr-metric-label">Штрафные риски</div><div className="pr-arrow">↗</div></div>
-            </div>
+            {projects.map((project, i) => (
+              <a key={project.slug} href={projectUrl(project.slug)} className={`proj-row proj-link reveal d${i % 3 + 1}`} target="_blank" rel="noopener noreferrer">
+                <div className="pr-left">
+                  <div className="pr-domain">{project.domain} · {project.status}</div>
+                  <h3 className="pr-title">{project.title}</h3>
+                  <div className="pr-desc">{project.desc}</div>
+                  <div className="pr-chips">{project.stack.map((tag) => <span className="pr-chip" key={tag}>{tag}</span>)}</div>
+                </div>
+                <div className="pr-right"><span className="pr-link-label">Открыть кейс ↗</span></div>
+              </a>
+            ))}
           </div>
+          <a className="btn btn-ghost portfolio-all-link" href={portfolioUrl} target="_blank" rel="noopener noreferrer">Все кейсы и артефакты на GitHub ↗</a>
         </div>
       </section>
       
@@ -281,31 +235,28 @@ export default function Home() {
             <div className="stack-group reveal d1">
               <div className="sg-title">Анализ</div>
               <div className="sg-items">
-                <div className="sg-item primary"><div className="dot" />BABOK / IIBA</div>
+                <div className="sg-item primary"><div className="dot" />Требования / НФТ</div>
                 <div className="sg-item primary"><div className="dot" />BPMN 2.0</div>
                 <div className="sg-item"><div className="dot" />UML</div>
-                <div className="sg-item"><div className="dot" />ArchiMate</div>
-                <div className="sg-item"><div className="dot" />TOGAF 9.2</div>
+                <div className="sg-item"><div className="dot" />C4</div>
+                <div className="sg-item"><div className="dot" />ERD</div>
               </div>
             </div>
             <div className="stack-group reveal d2">
               <div className="sg-title">Данные</div>
               <div className="sg-items">
                 <div className="sg-item primary"><div className="dot" />SQL</div>
-                <div className="sg-item primary"><div className="dot" />Python</div>
-                <div className="sg-item"><div className="dot" />Power BI</div>
-                <div className="sg-item"><div className="dot" />Tableau</div>
-                <div className="sg-item"><div className="dot" />dbt</div>
+                <div className="sg-item"><div className="dot" />JavaScript</div>
+                <div className="sg-item"><div className="dot" />Python (базово)</div>
               </div>
             </div>
             <div className="stack-group reveal d3">
               <div className="sg-title">Интеграции</div>
               <div className="sg-items">
-                <div className="sg-item primary"><div className="dot" />REST / OpenAPI</div>
-                <div className="sg-item primary"><div className="dot" />Kafka</div>
-                <div className="sg-item"><div className="dot" />gRPC</div>
-                <div className="sg-item"><div className="dot" />SOAP / XML</div>
-                <div className="sg-item"><div className="dot" />GraphQL</div>
+                <div className="sg-item primary"><div className="dot" />REST API</div>
+                <div className="sg-item"><div className="dot" />Контракты API</div>
+                <div className="sg-item"><div className="dot" />Структуры данных</div>
+                <div className="sg-item"><div className="dot" />LLM / RAG</div>
               </div>
             </div>
             <div className="stack-group reveal d1">
@@ -315,7 +266,7 @@ export default function Home() {
                 <div className="sg-item primary"><div className="dot" />Jira</div>
                 <div className="sg-item"><div className="dot" />Miro</div>
                 <div className="sg-item"><div className="dot" />Figma</div>
-                <div className="sg-item"><div className="dot" />Camunda</div>
+                <div className="sg-item"><div className="dot" />Git</div>
               </div>
             </div>
           </div>
@@ -334,21 +285,21 @@ export default function Home() {
             <div className="avail-pill"><div className="ap-dot" />Открыт к предложениям</div>
             <div className="section-label">Контакт</div>
             <h2 className="section-title">Поработаем&nbsp;вместе?</h2>
-            <p className="section-desc">Ищу сложные проекты на стыке аналитики и системного проектирования: финтех, AI/ML, высоконагруженные платформы. Контракт или штат — рассматриваю оба формата. Отвечаю в течение 24 часов.</p>
+            <p className="section-desc">Рассматриваю удалённые задачи системного и бизнес-анализа, в том числе проекты AI/LLM. Контракт или штат.</p>
           </div>
           <div className="contact-grid">
-            <a className="contact-card reveal d1" id="copyEmail" href="mailto:arti.k.renko@gmail.com">
+            <a className="contact-card reveal d1" href="mailto:arti.k.renko@gmail.com">
               <div className="cc-icon" aria-hidden="true">✉️</div>
               <div>
                 <div className="cc-label">Email</div>
-                <div className="cc-val" id="emailText">arti.k.renko@gmail.com</div>
+                <div className="cc-val">arti.k.renko@gmail.com</div>
               </div>
               <div className="cc-arrow">→</div>
             </a>
-            <a className="contact-card reveal d1" href="/pdf.pdf" download="Resume_Artem_Kozyrenko.pdf">
+            <a className="contact-card reveal d1" href={portfolioUrl} target="_blank" rel="noopener noreferrer">
               <div className="cc-icon" aria-hidden="true">🧾</div>
-              <div><div className="cc-label">Резюме</div><div className="cc-val">Скачать PDF</div></div>
-              <div className="cc-arrow">↓</div>
+              <div><div className="cc-label">Портфолио</div><div className="cc-val">Кейсы и документация</div></div>
+              <div className="cc-arrow">↗</div>
             </a>
             <a className="contact-card reveal d2" href="https://t.me/SleepyCoffeeT" target="_blank" rel="noopener noreferrer">
               <div className="cc-icon" aria-hidden="true">✈️</div>
@@ -380,8 +331,8 @@ export default function Home() {
 
       </main>
       <footer>
-        <div className="footer-left">© 2026 · Артем Козыренко</div>
-        <div className="footer-right">Business Analyst · Omsk</div>
+        <div className="footer-left">© {new Date().getUTCFullYear()} · Артем Козыренко</div>
+        <div className="footer-right">{profile.role}</div>
       </footer>
 
     </div>

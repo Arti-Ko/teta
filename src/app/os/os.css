@@ -1133,3 +1133,11 @@
 }
 
 
+
+.os-root button:focus-visible, .os-root a:focus-visible, .os-root [role="button"]:focus-visible { outline: 3px solid #397fd0; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .os-root *, .os-root *::before, .os-root *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; } .os-canvas { display: none; } }
+
+.os-root .skill-name-s { width: auto; color: var(--os-text); }
+.os-root .tl-year, .os-root .proj-domain-os { color: var(--os-text-mid); }
+.os-root .win-tab.active { color: var(--os-text); border-color: var(--os-text); }
+.os-root .proj-header { flex-wrap: wrap; }

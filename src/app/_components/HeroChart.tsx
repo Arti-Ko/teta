@@ -17,7 +17,7 @@ export default function HeroChart() {
   }, []);
 
   useEffect(() => {
-    if (!started) return;
+    if (!started || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d")!;
@@ -122,5 +122,5 @@ export default function HeroChart() {
     return () => { cancelAnimationFrame(raf); ro.disconnect(); };
   }, [started]);
 
-  return <canvas ref={canvasRef} className="hero-chart-canvas" />;
+  return <canvas ref={canvasRef} className="hero-chart-canvas" aria-hidden="true" />;
 }

@@ -801,3 +801,35 @@
   .about-info-row { grid-template-columns: 1fr; }
   .cf-row { grid-template-columns: 1fr; }
 }
+
+/* Recruiter-focused refinements. Content remains readable without JS. */
+:root { --ink3: #686861; --red: #c92e23; }
+[data-theme="dark"] { --ink3: #a3a29b; --red: #ff7265; }
+.portfolio-page::before { opacity: 0.15; }
+.portfolio-page .reveal { opacity: 1; transform: none; }
+.portfolio-page a:focus-visible, .portfolio-page button:focus-visible,
+.portfolio-page input:focus-visible, .portfolio-page textarea:focus-visible { outline: 3px solid #397fd0; outline-offset: 4px; }
+.proj-link { color: inherit; text-decoration: none; }
+.pr-link-label { color: var(--red); font-size: 15px; font-weight: 700; white-space: nowrap; }
+.portfolio-page .portfolio-all-link { display: inline-flex; margin-top: 24px; }
+.portfolio-page section[id] { scroll-margin-top: 64px; }
+.portfolio-page .hero-sub { max-width: 700px; }
+.portfolio-page .cf-input::placeholder { color: rgba(255,255,255,0.65); }
+.portfolio-page .mobile-menu { visibility: hidden; }
+.portfolio-page .mobile-menu.open { visibility: visible; }
+.portfolio-page .pr-title { line-height: 1.3; }
+@media (max-width: 600px) {
+  .portfolio-page .fab-os { display: none; } /* mobile path remains in the hero; OS is desktop-only */
+  .portfolio-page .hero-actions { flex-wrap: wrap; }
+  .portfolio-page .stack-grid { grid-template-columns: 1fr 1fr; }
+  .portfolio-page .cc-val { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .portfolio-page *, .portfolio-page *::before, .portfolio-page *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  .portfolio-page canvas { display: none !important; }
+}
+
+.portfolio-page .hero-chart-canvas { opacity: .25; }
+.portfolio-page .proj-link { cursor: pointer; }
+.portfolio-page .hero-name .dim { color: var(--ink2); }

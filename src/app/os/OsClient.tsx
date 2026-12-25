@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import "./os.css";
 import { ARTIFACTS, FOLDERS } from "./artifacts";
+import { career, profile, projects as PROJECTS, portfolioUrl, projectUrl } from "../portfolio-data";
 
 interface WinState {
   minimized: boolean;
@@ -26,163 +27,11 @@ const DEFAULTS: Record<string, WinState> = {
 
 const BOOT_LABELS = ["KERNEL LOADED", "PROFILE DATABASE", "SKILL INDEX", "PROJECT ARCHIVE", "INTERFACE READY"];
 
-interface Project {
-  title: string; domain: string; desc: string; metrics: string[][];
-  goals: string[]; work: string[]; stack: string[]; artifacts: string[];
-  images?: string[];
-}
-
-const PROJECTS: Project[] = [
-  {
-    title: "АИ продукты для финтеха", domain: "Fintech",
-    desc: "Автоматизация скоринга и оценки LTV корпоратов. Внедрение ML-моделей в банковский контур.",
-    metrics: [["Точность", "+24%"], ["Decision time", "−40%"]],
-    goals: ["Автоматизировать кредитный скоринг корпоративных клиентов", "Снизить время рассмотрения заявок за счёт ML-моделей", "Интегрировать модели в существующий банковский конвейер без остановки операций"],
-    work: ["Сбор бизнес-требований от credit-команды (BRD, SRS)", "Проектирование интеграций ML-сервиса с АБС через Kafka", "Формализация фичей и целевых переменных для скоринговых моделей", "Сопровождение пилота: A/B тест vs. экспертного скоринга", "Разработка SLA и мониторинга качества модели в продакшене"],
-    stack: ["Kafka", "REST API", "SQL", "Python", "Confluence/Jira"],
-    artifacts: ["IT_Research_v2.docx"],
-  },
-  {
-    title: "Private LLM сервис", domain: "AI & Security",
-    desc: "Изолированная LLM-инфраструктура с RAG-архитектурой. Защита данных и поиск по базе знаний 100K+.",
-    metrics: [["Data Privacy", "100%"], ["Search speed", "↑8×"]],
-    goals: ["Развернуть изолированную LLM без облачных зависимостей и утечек", "Реализовать RAG-поиск по корпоративной базе знаний 100K+ документов", "Обеспечить zero-leak политику данных и ролевой доступ"],
-    work: ["Архитектура RAG-системы: векторная БД + fine-tuned LLM", "ТЗ на изолированный деплой в on-prem контуре (air-gap)", "Проектирование пайплайна индексации и актуализации 100K+ документов", "Use Cases для конечных пользователей: поиск, summarization, Q&A", "Интеграция с Active Directory для ролевого доступа к базе знаний"],
-    stack: ["LLM/RAG", "Vector DB", "Python", "Docker", "REST API"],
-    artifacts: [],
-  },
-  {
-    title: "Hybrid Compliance System", domain: "LegalTech",
-    desc: "Программно-аппаратный комплекс мониторинга. Интеграция IoT-датчиков и автоматизация отчётности.",
-    metrics: [["Штрафы", "−40%"], ["Объектов", "50+"]],
-    goals: ["Автоматизировать мониторинг соответствия нормативным требованиям регулятора", "Интегрировать IoT-датчики в систему отчётности объектов", "Снизить количество штрафных санкций на 40% за счёт превентивного контроля"],
-    work: ["Анализ нормативной базы и требований регулятора к отчётности", "Разработка BPMN-схем процессов мониторинга объектов", "ТЗ на интеграцию IoT-датчиков с программным ядром комплекса", "Проектирование модуля автогенерации регуляторных отчётов", "Согласование с юридическим и ИТ-подразделениями"],
-    stack: ["IoT", "BPMN 2.0", "REST API", "Python", "Confluence"],
-    artifacts: ["Process_Diagram.jpg"],
-  },
-  {
-    title: "Анонимизатор мед-данных", domain: "MedTech",
-    desc: "NLP-сервис обезличивания ПДн в документах. Соответствие ФЗ-152 и международным стандартам.",
-    metrics: [["Утечки", "0"], ["Accuracy", "99.8%"]],
-    goals: ["Обеспечить соответствие ФЗ-152 и GDPR при обработке медицинских ПДн", "Автоматически обезличивать документы без ручной разметки", "Встроить сервис в существующий документооборот МИС"],
-    work: ["Анализ требований ФЗ-152, HIPAA, GDPR для медицинских данных", "Описание NLP-пайплайна для распознавания и маскирования ПДн", "Проектирование API-интеграции с медицинской информационной системой", "Тестовая матрица для верификации качества анонимизации", "Процессы аудита и логирования операций с ПДн"],
-    stack: ["NLP/Python", "REST API", "SQL", "Confluence"],
-    artifacts: [],
-  },
-  {
-    title: "SaaS для горнолыжек и отелей", domain: "HoReCa",
-    desc: "ERP-система: ски-пасс, бронирование, прокат. Логика динамического ценообразования.",
-    metrics: [["RevPAR", "+18%"], ["Users", "10K+"]],
-    goals: ["Создать единую ERP для управления ски-курортом и отелями", "Реализовать динамическое ценообразование для максимизации RevPAR", "Обеспечить бесшовную интеграцию ски-пасс, бронирования и проката"],
-    work: ["Конкурентное исследование рынка: анализ 5 зарубежных продуктов", "Описание модулей: ски-пасс, бронирование номеров, прокат оборудования", "Алгоритм динамического ценообразования на основе загрузки (BRD)", "ER-диаграмма и схема БД для 10K+ одновременных пользователей", "Координация трёх команд: бэкенд, мобайл, бизнес-аналитика"],
-    stack: ["PostgreSQL", "REST API", "Python", "Figma", "Jira"],
-    artifacts: [],
-  },
-  {
-    title: "Оптимизация SQL/Python дашбордов", domain: "Analytics",
-    desc: "Рефакторинг системы отчётности. Оптимизация тяжёлых запросов и перенос расчётов на бэкенд.",
-    metrics: [["Скорость", "↑12×"], ["Query cost", "−30%"]],
-    goals: ["Сократить время генерации аналитических отчётов в 10+ раз", "Снизить нагрузку на производственную базу данных", "Перенести тяжёлые вычисления с BI-слоя на Python-бэкенд"],
-    work: ["Аудит SQL-запросов: EXPLAIN ANALYZE, выявление узких мест", "Рефакторинг витрин данных: materialized views, партиционирование, индексы", "Перенос аналитических вычислений в Python-сервис с кэшированием", "Внедрение инкрементальных обновлений через dbt", "Документация новой архитектуры и обучение аналитической команды"],
-    stack: ["PostgreSQL", "Python", "dbt", "Power BI", "SQL"],
-    artifacts: ["IT_Research_v2.docx"],
-  },
-  {
-    title: "SaaS для стоматологий", domain: "HealthCare",
-    desc: "CRM/ERP: электронные карты, складской учёт, расчёт зарплат и графиков врачей.",
-    metrics: [["Клиник", "350+"], ["Retention", "+25%"]],
-    goals: ["Централизовать ведение клиентской базы для 350+ клиник", "Автоматизировать расчёт зарплат и управление графиками врачей", "Улучшить retention через онлайн-сервис и умные напоминания пациентам"],
-    work: ["Доменная модель: пациент, врач, карта, склад, финансы", "User Story Map для 4 ролей (пациент, врач, администратор, владелец)", "Проектирование модуля складского учёта и списания материалов", "REST API спецификация (OpenAPI 3.0) для мобильного приложения", "Координация releases для 350+ активных клиник без downtime"],
-    stack: ["REST API", "SQL", "Figma", "Confluence", "BPMN"],
-    artifacts: ["Тете.pdf"],
-  },
-  {
-    title: "Мессенджер для бизнеса", domain: "Communication",
-    desc: "Защищённая платформа с AD-интеграцией, ветками обсуждений и E2E шифрованием.",
-    metrics: [["DAU", "150K"], ["SLA", "99.9%"]],
-    goals: ["Создать защищённую корпоративную платформу коммуникаций", "Интегрировать платформу с корпоративным Active Directory", "Обеспечить SLA 99.9% при пиковой нагрузке 150K DAU"],
-    work: ["Описание высоконагруженной архитектуры (CQRS, Event Sourcing)", "Проектирование E2E-шифрования: TLS + Application-level шифрование", "Use Cases: ветки обсуждений, каналы, реакции, файлообмен", "Спецификация LDAP-интеграции с Active Directory", "Сценарии нагрузочного тестирования и SLA-документ"],
-    stack: ["WebSocket", "Kafka", "E2E Encryption", "REST API", "LDAP/AD"],
-    artifacts: [],
-  },
-  {
-    title: "Микросервисный паттерн заводов", domain: "E-com",
-    desc: "ETL-система сбора данных и синхронизации остатков с маркетплейсами в реальном времени.",
-    metrics: [["SKU", "1M+"], ["Frequency", "15m"]],
-    goals: ["Синхронизировать 1M+ SKU с маркетплейсами в режиме реального времени", "Реализовать ETL-пайплайн с частотой обновления 15 минут", "Гарантировать idempotency и корректность при сетевых сбоях"],
-    work: ["Анализ API маркетплейсов: Ozon, Wildberries, Яндекс.Маркет", "Проектирование ETL-архитектуры на базе Apache Kafka", "Схема трансформации данных и нормализации SKU-атрибутов", "Механизм idempotency и retry-логика при сбоях", "SLA-документ на синхронизацию и обработку ошибок"],
-    stack: ["Kafka", "ETL/Python", "REST API", "PostgreSQL", "Docker"],
-    artifacts: ["Process_Diagram.jpg"],
-  },
-  {
-    title: "Обновление товарной сетки", domain: "Retail",
-    desc: "Автоматизация маппинга товаров между магазином и витринами маркетплейсов.",
-    metrics: [["Error rate", "−90%"], ["Time-to-market", "−50%"]],
-    goals: ["Автоматизировать маппинг товаров между внутренней БД и витринами", "Снизить процент ошибок при выгрузке на 90%", "Ускорить time-to-market для новых SKU в 2 раза"],
-    work: ["Описание текущего процесса и точек отказа (BPMN AS-IS)", "Целевой процесс автоматизации (BPMN TO-BE)", "ТЗ на ML-классификатор для автоматического маппинга категорий", "Правила валидации и автокоррекции атрибутов товаров", "Обучение команды и документирование новых процессов"],
-    stack: ["BPMN 2.0", "Python/ML", "SQL", "Confluence", "Jira"],
-    artifacts: [],
-  },
-  {
-    title: "Сервис АИ озвучки", domain: "Media",
-    desc: "TTS/STT интеграция для автоматического дубляжа видеоконтента. Фонетическая коррекция.",
-    metrics: [["Voice cost", "−75%"], ["Languages", "12"]],
-    goals: ["Снизить стоимость производства озвучки в 4 раза", "Автоматический дубляж видео на 12 языков без ручного труда", "Фонетическая коррекция для естественного звучания"],
-    work: ["Архитектура TTS/STT-пайплайна и сравнение провайдеров", "Use Cases для редактора озвучки (продюсер, технический редактор)", "Интеграция с видеохостингом через API: загрузка, замена аудиодорожки", "Модуль фонетической коррекции и постобработки аудио", "Метрики качества и процедура оценки пользователями (MOS-тест)"],
-    stack: ["TTS/STT API", "Python", "REST API", "FFmpeg", "Figma"],
-    artifacts: [],
-  },
-  {
-    title: "Fantasy Football Platform", domain: "SportTech",
-    desc: "Математическая модель подсчёта очков на основе Live-статистики. Геймификация и лидерборды.",
-    metrics: [["MAU", "50K+"], ["Avg session", "14m"]],
-    goals: ["Математически точная модель начисления очков по live-статистике", "Геймификация платформы для удержания MAU 50K+", "Средняя сессия 14+ минут через соревновательные механики"],
-    work: ["Математическая модель начисления очков по позициям (GK, DEF, MID, FWD)", "Интеграция со спортивными API (Opta, Sportradar) для live-данных", "UX-флоу: драфт, трейды, лидерборды, история матчей", "Gamification-механики: лиги, батлы H2H, достижения, стрики", "Когортный анализ retention и оптимизация онбординга"],
-    stack: ["REST API", "PostgreSQL", "Python", "WebSocket", "Figma"],
-    artifacts: ["SportTech_Analytics.jpg"],
-  },
-  {
-    title: "PDF Агрегатор", domain: "SaaS",
-    desc: "Обработка и конвертация документов. Монетизация через Stripe и аналитика поведения.",
-    metrics: [["MRR", "$15K"], ["LTV", "$120"]],
-    goals: ["SaaS для конвертации и обработки PDF без установки ПО", "Монетизация через Stripe: trial → subscription → pay-per-use", "MRR $15K за первый год через SEO и реферальную программу"],
-    work: ["Продуктовое исследование: Jobs To Be Done, карта из 12 конкурентов", "Описание монетизационных пакетов и pricing strategy", "Интеграция Stripe: webhook-события, invoice, subscription flow", "Воронка и когортная аналитика: LTV, churn, NPS", "A/B тест онбординга: 3 варианта первого экрана"],
-    stack: ["Stripe API", "Python", "REST API", "SQL", "Figma"],
-    artifacts: [],
-  },
-  {
-    title: "Сервис для арт-пространств", domain: "Events",
-    desc: "Система бронирования залов, продажи билетов и CRM для управления ивентами.",
-    metrics: [["Load", "+30%"], ["Booking time", "−60%"]],
-    goals: ["CRM + бронирование залов для ивент-операторов в одном окне", "Автоматизировать онлайн-продажу билетов и регистрацию гостей", "Снизить операционные затраты на управление мероприятиями"],
-    work: ["Customer Journey Map для организатора и гостя мероприятия", "Модуль бронирования с calendar-интерфейсом и политиками отмены", "Интеграция с платёжным шлюзом YooKassa", "CRM-модуль: лиды, сделки, история взаимодействий", "Система уведомлений: email, sms, push за 24ч/1ч до события"],
-    stack: ["REST API", "SQL", "Figma", "BPMN", "YooKassa API"],
-    artifacts: [],
-  },
-  {
-    title: "TG-бот регистрации на ивенты", domain: "Bots",
-    desc: "Автоматизация сбора заявок, напоминаний и опросов после мероприятий в Telegram.",
-    metrics: [["Users", "10K"], ["Conversion", "85%"]],
-    goals: ["Автоматизировать сбор заявок через Telegram без сайта", "Конверсия 85%+ из просмотра в завершённую регистрацию", "Автоматические NPS-опросы после мероприятий"],
-    work: ["Conversation flow и сценарии диалога: FSM-диаграмма", "ТЗ на Telegram Bot API: inline-кнопки, команды, deep links", "Модуль автоматических напоминаний за 24ч и 1ч до события", "Форма пост-ивентного опроса с аналитикой NPS и сводными отчётами", "Интеграция с Google Sheets / Airtable для CRM-учёта участников"],
-    stack: ["Telegram Bot API", "Python", "SQL", "Google Sheets API"],
-    artifacts: [],
-  },
-];
-
-const SKILLS = [
-  { cat: "// Анализ и проектирование", skills: [["Бизнес-анализ (BA)", 95], ["Системный анализ (SA)", 90], ["BPMN 2.0 / UML", 92], ["User Story / Use Case", 88]] },
-  { cat: "// Технический стек",        skills: [["REST / API Design", 89], ["SQL (PostgreSQL / Oracle)", 85], ["Python / Data Analysis", 75], ["Kafka / Microservices", 70]] },
-  { cat: "// Доменная экспертиза",     skills: [["Fintech / Banking", 94], ["AI & LLM Integration", 82], ["E-commerce / SaaS", 87]] },
-  { cat: "// Инструменты",             skills: [["Jira / Confluence", 95], ["Figma / UI/UX Design", 80]] },
-];
-
-const CAREER = [
-  ["2025 — н.в.", "Business Analyst", "Purrweb // Outsourcing & Ventures"],
-  ["2025", "Business Analyst", "Т-Банк // Fintech Ecosystem"],
-  ["2024 — 2025", "Fullstack Analyst (BA/SA)", "Light4U // Automation & SaaS"],
-  ["2023 — 2024", "Business Analyst", "Light4U // Digital Solutions"],
-  ["2021 — 2025", "Информационные системы и программирование", "ОмГУ им. Достоевского"],
+const SKILLS: { cat: string; skills: string[] }[] = [
+  { cat: "// Анализ и проектирование", skills: ["Бизнес- и системные требования", "BPMN / UML / C4 / ERD", "User Story / Use Case", "НФТ и критерии приёмки"] },
+  { cat: "// AI / LLM", skills: ["AI-агенты", "LLM / RAG", "Оценка поведения", "Требования доступа и ИБ"] },
+  { cat: "// Технический стек", skills: ["REST API", "SQL", "JavaScript", "Python (базово)"] },
+  { cat: "// Инструменты", skills: ["Jira / Confluence", "Figma / Miro", "Git"] },
 ];
 
 export default function OsPage() {
@@ -193,7 +42,6 @@ export default function OsPage() {
   const [booted, setBooted] = useState(false);
   const [clock, setClock] = useState("00:00:00");
   const [tabs, setTabs] = useState<Record<string, string>>({ profile: "info" });
-  const [skillsAnimated, setSkillsAnimated] = useState(false);
   const [drag, setDrag] = useState<{ id: string; sx: number; sy: number; sl: number; st: number } | null>(null);
   const [finderSelected, setFinderSelected] = useState<string | null>(null);
   const [finderPreview, setFinderPreview] = useState<string | null>(null);
@@ -248,6 +96,7 @@ export default function OsPage() {
 
   // Boot sequence
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setBootStep(BOOT_LABELS.length); setBooted(true); return; }
     let step = 0;
     const next = () => {
       step++;
@@ -257,14 +106,28 @@ export default function OsPage() {
     setTimeout(next, 300);
     setTimeout(() => {
       setBooted(true);
-      setTimeout(() => setSkillsAnimated(true), 400);
     }, 2800);
   }, []);
 
   // Mobile: on small screens maximize profile window, minimize others
   useEffect(() => {
     const vw = window.innerWidth;
-    if (vw < 768) {
+    if (vw >= 1120) {
+      const usable = vw - 100;
+      const left = 70;
+      const width1 = Math.round(usable * 0.37);
+      const width2 = Math.round(usable * 0.30);
+      const width3 = usable - width1 - width2 - 32;
+      const topHeight = Math.min(440, Math.round(window.innerHeight * 0.48));
+      const projectTop = 68 + topHeight;
+      setWins(prev => ({
+        ...prev,
+        profile: { ...prev.profile, pos: { left, top: 52, width: width1, height: topHeight } },
+        skills: { ...prev.skills, pos: { left: left + width1 + 16, top: 52, width: width2, height: topHeight } },
+        contact: { ...prev.contact, pos: { left: left + width1 + width2 + 32, top: 52, width: width3, height: topHeight } },
+        projects: { ...prev.projects, pos: { left, top: projectTop, width: usable, height: Math.max(180, window.innerHeight - projectTop - 92) } },
+      }));
+    } else if (vw < 768) {
       setWins(prev => ({
         ...prev,
         profile:  { ...prev.profile, maxed: true, pos: { left: 0, top: 32, width: vw } },
@@ -278,7 +141,7 @@ export default function OsPage() {
   // Canvas animation — paused when tab is hidden
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = canvas.getContext("2d")!;
     let W = 0, H = 0;
     type Dot = { x: number; y: number; phase: number };
@@ -506,8 +369,8 @@ export default function OsPage() {
             <div className="win-title">PROFILE.db</div>
           </div>
           <div className="win-tabs">
-            <div className={`win-tab${tabs.profile === "info" ? " active" : ""}`} onClick={() => switchTab("profile", "info")}>Инфо</div>
-            <div className={`win-tab${tabs.profile === "career" ? " active" : ""}`} onClick={() => switchTab("profile", "career")}>Карьера</div>
+            <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); switchTab("profile", "info"); } }} className={`win-tab${tabs.profile === "info" ? " active" : ""}`} onClick={() => switchTab("profile", "info")}>Инфо</div>
+            <div role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); switchTab("profile", "career"); } }} className={`win-tab${tabs.profile === "career" ? " active" : ""}`} onClick={() => switchTab("profile", "career")}>Карьера</div>
           </div>
           <div className="win-body">
             <div className={`tab-panel wp${tabs.profile === "info" ? " active" : ""}`}>
@@ -517,28 +380,28 @@ export default function OsPage() {
                 </div>
                 <div>
                   <div className="profile-name">Артем Козыренко</div>
-                  <div className="profile-role">Business Analyst</div>
+                  <div className="profile-role">{profile.role}</div>
                   <div className="profile-badges">
                     <span className="badge green">Available</span>
-                    <span className="badge yellow">OMSK · Remote</span>
+                    <span className="badge yellow">REMOTE</span>
                   </div>
                 </div>
               </div>
               <div className="profile-bio">
-                <strong>Аналитик с 4 годами опыта</strong> в разработке и проектировании сложных ИТ-систем. Прошёл путь от Frontend-разработчика до Fullstack-аналитика. Специализируюсь на глубокой технической аналитике (SA) и оптимизации бизнес-процессов (BA). Эксперт в проектировании AI-решений, Fintech-продуктов и высоконагруженных SaaS-платформ.
+                <strong>{profile.tagline}</strong> {profile.bio}
               </div>
-              <div className="kv-row"><span className="kv-key">Опыт</span><span className="kv-val">4 года</span></div>
-              <div className="kv-row"><span className="kv-key">Проектов</span><span className="kv-val">15+ успешно закрытых</span></div>
-              <div className="kv-row"><span className="kv-key">Домены</span><span className="kv-val">Fintech · AI/ML · SaaS · MedTech</span></div>
+              <div className="kv-row"><span className="kv-key">Опыт</span><span className="kv-val">{profile.experience}</span></div>
+              <div className="kv-row"><span className="kv-key">Домены</span><span className="kv-val">AI/LLM · Fintech · SaaS</span></div>
               <div className="kv-row"><span className="kv-key">Статус</span><span className="kv-val green">● Открыт к сложным задачам</span></div>
             </div>
             <div className={`tab-panel wp${tabs.profile === "career" ? " active" : ""}`}>
-              {CAREER.map(([year, role, co]) => (
-                <div className="tl-item" key={year}>
-                  <div className="tl-year">{year}</div>
-                  <div><div className="tl-role">{role}</div><div className="tl-co">{co}</div></div>
+              {career.map(({ period, role, company, focus }) => (
+                <div className="tl-item" key={company}>
+                  <div className="tl-year">{period}</div>
+                  <div><div className="tl-role">{role}</div><div className="tl-co">{company} · {focus}</div></div>
                 </div>
               ))}
+              <div className="tl-item"><div className="tl-year">{profile.educationYear}</div><div><div className="tl-role">{profile.degree}</div><div className="tl-co">{profile.education}</div></div></div>
             </div>
           </div>
         </div>
@@ -562,14 +425,8 @@ export default function OsPage() {
               {SKILLS.map(({ cat, skills }) => (
                 <div key={cat}>
                   <div className="skill-cat-header">{cat}</div>
-                  {skills.map(([name, pct]) => (
-                    <div className="skill-row" key={name as string}>
-                      <span className="skill-name-s">{name as string}</span>
-                      <div className="skill-bar-outer">
-                        <div className="skill-bar-inner" style={{ width: skillsAnimated ? `${pct}%` : "0%" }} />
-                      </div>
-                      <span className="skill-pct">{pct}%</span>
-                    </div>
+                  {skills.map((name) => (
+                    <div className="skill-row" key={name}><span className="skill-name-s">{name}</span></div>
                   ))}
                 </div>
               ))}
@@ -594,7 +451,7 @@ export default function OsPage() {
           <div className="win-body">
             <div className="wp">
               {PROJECTS.map(({ title, domain, desc, metrics }, i) => (
-                <div className="project-item" key={title} onClick={() => { setActiveProject(i); toggleWin("project"); }}>
+                <div className="project-item" role="button" tabIndex={0} key={title} onClick={() => { setActiveProject(i); toggleWin("project"); }} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActiveProject(i); toggleWin("project"); } }}>
                   <div className="proj-header">
                     <div className="proj-title-os">{title}</div>
                     <div className="proj-domain-os">{domain}</div>
@@ -626,14 +483,14 @@ export default function OsPage() {
           </div>
           <div className="win-body">
             <div className="wp">
-              <div className="contact-item" onClick={() => navigator.clipboard.writeText("arti.k.renko@gmail.com")}>
+              <a className="contact-item" href="mailto:arti.k.renko@gmail.com">
                 <div className="ci-icon">✉️</div>
                 <div><div className="ci-label">Email</div><div className="ci-val">arti.k.renko@gmail.com</div></div>
                 <div className="ci-arrow">→</div>
-              </div>
-              <a className="contact-item" href="/pdf.pdf" download="Resume_Artem_Kozyrenko.pdf">
+              </a>
+              <a className="contact-item" href={portfolioUrl} target="_blank" rel="noopener noreferrer">
                 <div className="ci-icon">↓</div>
-                <div><div className="ci-label">Резюме</div><div className="ci-val">Скачать PDF</div></div>
+                <div><div className="ci-label">Портфолио</div><div className="ci-val">Кейсы и документация</div></div>
                 <div className="ci-arrow">→</div>
               </a>
               <a className="contact-item" href="https://t.me/SleepyCoffeeT" target="_blank" rel="noopener noreferrer">
@@ -919,7 +776,7 @@ export default function OsPage() {
                     </ul>
                   </div>
                   <div className="proj-section">
-                    <div className="proj-section-label">// Что сделал</div>
+                    <div className="proj-section-label">// Что проработано</div>
                     <ul className="proj-work-list">
                       {p.work.map((w, idx) => (
                         <li key={idx} className="proj-work-item"><span>◆</span>{w}</li>
@@ -943,6 +800,7 @@ export default function OsPage() {
                 </div>
                 <div className="proj-detail-sidebar">
                   <div className="proj-sidebar-title">Артефакты проекта</div>
+                  <a className="contact-item" href={projectUrl(p.slug)} target="_blank" rel="noopener noreferrer">Открыть кейс на GitHub ↗</a>
                   {p.artifacts.length === 0 ? (
                     <div className="proj-sidebar-empty">Нет прикреплённых файлов</div>
                   ) : (

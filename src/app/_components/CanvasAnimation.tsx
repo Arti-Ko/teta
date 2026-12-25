@@ -6,7 +6,7 @@ export default function CanvasAnimation() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = canvas.getContext('2d')!;
     let W = 0, H = 0, raf: number;
 
@@ -86,6 +86,7 @@ export default function CanvasAnimation() {
     <div className="canvasbox">
       <canvas
         ref={canvasRef}
+        aria-hidden="true"
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 0 }}
       />
     </div>
